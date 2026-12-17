@@ -1,0 +1,160 @@
+:root {
+  --primary: #1e293b;
+  --secondary: #334155;
+  --accent: #ef4444;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --highlight: #fef08a;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: #0f172a;
+  background-color: var(--bg);
+  margin: 0;
+  padding: 12px;
+  padding-top: 55px;
+}
+
+.container { max-width: 800px; margin: 0 auto; }
+
+/* 固定上部ナビ */
+.nav-bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: var(--primary);
+  display: flex; justify-content: center; gap: 6px;
+  padding: 6px 10px; z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.nav-bar a {
+  color: #fff; text-decoration: none;
+  font-size: 0.8rem; font-weight: bold;
+  padding: 4px 12px; border-radius: 16px;
+  background: rgba(255,255,255,0.15);
+}
+.nav-bar a.active {
+  background: #0284c7;
+}
+
+/* メンテナンスバナー */
+.notice-banner {
+  background: #fff; border-left: 5px solid var(--accent);
+  padding: 12px 16px; border-radius: 8px;
+  margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.notice-title { color: var(--accent); font-weight: bold; font-size: 1rem; margin-bottom: 4px; }
+
+/* セクションタイトル */
+.sec-title {
+  font-size: 1.1rem; font-weight: bold;
+  padding: 8px 12px; border-radius: 6px;
+  margin: 20px 0 10px 0; scroll-margin-top: 60px;
+}
+.sec-add { background: #e0f2fe; color: #0369a1; border-left: 5px solid #0284c7; }
+.sec-adj { background: #f3e8ff; color: #6b21a8; border-left: 5px solid #9333ea; }
+.sec-fix { background: #dcfce7; color: #166534; border-left: 5px solid #16a34a; }
+
+/* アコーディオンカード */
+.compact-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  overflow: hidden;
+}
+
+.compact-card > details > summary {
+  padding: 12px 16px;
+  font-size: 0.98rem;
+  font-weight: bold;
+  color: var(--primary);
+  cursor: pointer;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+.compact-card > details > summary::-webkit-details-marker { display: none; }
+
+/* タイトルテキストを左寄せ */
+.summary-title {
+  flex: 1;
+}
+
+/* TAPで開閉 バッジ装飾 */
+.tap-hint {
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: #0284c7;
+  background-color: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-right: 8px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  line-height: 1.2;
+}
+
+/* ＋ / － アイコン */
+.compact-card > details > summary::after {
+  content: "＋";
+  font-size: 1.1rem;
+  color: #64748b;
+  font-weight: normal;
+}
+.compact-card > details[open] > summary::after {
+  content: "－";
+}
+.compact-card > details[open] > summary {
+  border-bottom: 1px solid var(--border);
+  background: #f8fafc;
+}
+
+/* カード内部コンテンツ */
+.card-content { padding: 14px 16px; }
+.card-content h4 {
+  margin: 14px 0 6px 0; font-size: 0.95rem; color: #0284c7;
+  background: #f1f5f9; padding: 4px 8px; border-radius: 4px; display: inline-block;
+}
+
+/* ネストされた折りたたみ */
+.inner-details {
+  background: #f8fafc; border: 1px solid var(--border);
+  border-radius: 6px; margin-top: 10px; padding: 8px 12px;
+}
+.inner-details summary { font-weight: bold; color: #334155; font-size: 0.9rem; cursor: pointer; }
+
+ol, ul { padding-left: 20px; margin: 6px 0; }
+li { margin-bottom: 6px; font-size: 0.9rem; }
+mark { background: var(--highlight); padding: 0 4px; border-radius: 2px; font-weight: bold; }
+
+/* 原文ページ用リンクカード */
+.original-link-box {
+  margin-top: 20px;
+  text-align: center;
+}
+.original-link-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #334155;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+.original-link-btn:hover {
+  background: #1e293b;
+}
+
+/* 原文テキスト装飾 */
+.original-text {
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
